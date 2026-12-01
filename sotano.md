@@ -12,7 +12,7 @@ header:
   overlay_color: "#0d1117"
 ---
 
-Instalación eléctrica completa del sótano-garaje de una vivienda unifamiliar, desde el diseño del cuadro de distribución hasta el control domótico del termo con un relé inteligente Shelly compatible con Matter y Zigbee.
+Instalación eléctrica completa del sótano-garaje de una vivienda unifamiliar, desde el diseño del cuadro de distribución hasta la domótica: el termo, la calefacción y la bomba de achique se controlan con relés inteligentes.
 
 ---
 
@@ -25,7 +25,7 @@ Diseñar y montar una instalación eléctrica segura, ampliable y preparada para
 - **Iluminación**: tres circuitos independientes. El de acceso se enciende solo gracias a dos sensores de presencia (PIR).
 - **Enchufes**: tomas de uso general repartidas por las zonas de trabajo y tomas de mayor potencia para el termo eléctrico (2 kW) y la caldera.
 - **Cuadro de fuerza**: un subcuadro propio, alimentado con cable de 6 mm² desde el cuadro general, con una protección independiente para cada equipo.
-- **Domótica**: un relé inteligente Shelly 1PM Gen 4 (compatible con Matter y Zigbee) que controla el termo y mide su consumo.
+- **Domótica**: un relé eWeLink Basic enciende el termo a través de un contactor Schneider, un Shelly 1PM Gen 4 controla la calefacción y mide su consumo, y un segundo Shelly del mismo modelo, en otra caja, controla la bomba de achique.
 - **Bomba de achique**: línea dedicada con su propia protección y una toma estanca IP44.
 
 ## Arquitectura del sistema
@@ -47,8 +47,8 @@ En el sector 3 hay un segundo sensor PIR junto a la puerta que comunica con la v
 | Protección | Calibre | Qué protege |
 |------------|---------|----------------|
 | Magnetotérmico curva C | 16 A | Termo eléctrico |
-| Contactor auxiliar | — | Enciende y apaga el termo según la orden del Shelly |
-| Magnetotérmico | 10 A | Calefacción |
+| Contactor Schneider | — | Enciende y apaga el termo según la orden del relé eWeLink |
+| Magnetotérmico | 10 A | Calefacción (controlada por el Shelly) |
 | Magnetotérmico | 10 A | Descalcificador |
 | Magnetotérmico | 10 A | Usos varios y bomba de achique |
 
@@ -61,7 +61,7 @@ En el sector 3 hay un segundo sensor PIR junto a la puerta que comunica con la v
     <img src="/assets/images/sotano/CuadroVacio.JPG" alt="Caja del cuadro vacía antes de instalar">
   </div>
   <div class="project-img-text__text">
-    <p>Empecé con una caja de 7 módulos, a propósito más grande de lo que hacía falta en ese momento. Desde el principio tenía pensado añadir relés inteligentes y quería poder hacerlo sin cambiar la caja. Esa previsión fue clave cuando llegó el momento de montar el Shelly 1PM.</p>
+    <p>Empecé con una caja de 7 módulos, a propósito más grande de lo que hacía falta en ese momento. Desde el principio tenía pensado añadir relés inteligentes y quería poder hacerlo sin cambiar la caja. Esa previsión fue clave cuando llegó el momento de montar los relés y el contactor.</p>
     <p>Los cables de 6 mm² llegan directamente desde el cuadro principal. Antes de colocar ningún componente, planifiqué por dónde iría cada cable dentro de la caja para evitar cruces y que fuera fácil trabajar en ella más adelante.</p>
   </div>
 </div>
@@ -90,7 +90,7 @@ En el sector 3 hay un segundo sensor PIR junto a la puerta que comunica con la v
     <img src="/assets/images/sotano/CuadroSuperiorTerminado.JPG" alt="Parte superior del cuadro terminada">
   </div>
   <div class="project-img-text__text">
-    <p>Con la parte superior terminada, cada magnetotérmico queda conectado a su circuito. En un lateral se ve el <strong>contactor</strong>: el Shelly no enciende el termo directamente, sino que da la orden al contactor y es este el que soporta la corriente. Aunque el Shelly podría aguantarla, así se alarga su vida útil.</p>
+    <p>Con la parte superior terminada, cada magnetotérmico queda conectado a su circuito. En un lateral se ve el <strong>contactor Schneider</strong>: el relé eWeLink Basic no enciende el termo directamente, sino que da la orden al contactor y es este el que soporta la corriente del termo. Así el relé trabaja descargado y dura mucho más.</p>
   </div>
 </div>
 
@@ -101,25 +101,27 @@ En el sector 3 hay un segundo sensor PIR junto a la puerta que comunica con la v
 
 ---
 
-### Integración domótica: Shelly 1PM Gen 4
+### Integración domótica: relés Shelly y eWeLink
 
 <div class="notice--info">
 <strong>¿Por qué el Shelly 1PM Gen 4?</strong> Es uno de los pocos relés de su gama compatible de serie con <strong>Zigbee, Matter y Wi-Fi</strong>. Eso le permite funcionar con prácticamente cualquier sistema domótico sin depender de un hub concreto.
 </div>
 
-El **Shelly 1PM Gen 4** es un relé inteligente que, además de encender y apagar, mide el consumo en tiempo real. En esta instalación controla el **termo eléctrico** a través del contactor y ofrece lo siguiente:
+En la instalación hay dos relés **Shelly 1PM Gen 4**, que además de encender y apagar miden el consumo en tiempo real. El del cuadro de fuerza controla la **calefacción** y el otro, montado en una caja aparte, controla la **bomba de achique**. El **termo** tiene su propio relé, un **eWeLink Basic**, que actúa sobre el contactor Schneider.
+
+Estas son sus funciones:
 
 **Medición en tiempo real:**
 - Potencia, tensión y corriente en cada momento.
-- Estado del termo: si está calentando el agua o solo manteniendo la temperatura.
+- Estado de la calefacción y de la bomba: si están funcionando o en reposo.
 - Historial de consumo que se puede exportar para analizarlo.
 
 **Automatizaciones:**
-1. **Horario**: el termo calienta en las horas en las que la luz es más barata (tarifa con discriminación horaria).
-2. **Home Assistant**: el termo se controla desde el panel de energía de la casa a través de Matter.
-3. **Próximos pasos**: la idea es cruzar los datos de consumo con la previsión meteorológica o con los precios de la electricidad que publica Red Eléctrica para calentar el agua en el momento más barato.
+1. **Horario del termo**: con el relé eWeLink, el termo calienta en las horas en las que la luz es más barata (tarifa con discriminación horaria).
+2. **Home Assistant**: la calefacción y la bomba se controlan desde el panel de la casa a través de Matter.
+3. **Próximos pasos**: la idea es cruzar los datos de consumo con la previsión meteorológica o con los precios de la electricidad que publica Red Eléctrica para encender cada equipo en el momento más barato.
 
-El Shelly funciona **en local**, sin depender de servidores en la nube, así que sigue funcionando aunque se caiga internet.
+Los Shelly funcionan **en local**, sin depender de servidores en la nube, así que siguen funcionando aunque se caiga internet.
 
 ---
 
@@ -183,6 +185,6 @@ Para llevar el cable desde el cuadro principal hasta el sótano hubo que abrir r
 ## Mejoras futuras
 
 - **Integración completa con Home Assistant**: ver el consumo del sótano en el panel de energía de Home Assistant, junto con el del resto de la casa y en tiempo real.
-- **Bomba de achique automática**: añadir un sensor de nivel conectado a un segundo Shelly para que la bomba arranque sola y me llegue un aviso al móvil si hay una inundación.
+- **Bomba de achique automática**: añadir un sensor de nivel conectado al Shelly de la bomba para que arranque sola y me llegue un aviso al móvil si hay una inundación.
 - **Medición del consumo de toda la casa**: instalar un medidor de energía en el cuadro principal para ver el consumo total y, en el futuro, compararlo con lo que produzca una instalación de placas solares.
 - **Ampliación del cuadro de fuerza**: cambiar la caja actual por una de 12 a 16 módulos para añadir relés inteligentes al resto de equipos y, si hace falta, una línea de 24 V en continua para sensores.
