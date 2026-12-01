@@ -181,7 +181,7 @@ El Shelly 1PM Gen 4 necesita **neutro** para alimentarse, y en muchas instalacio
 
 ### Elección de la protección del termo
 
-Para elegir la protección del termo revisé su ficha técnica. Un termo de 2 kW consume unos **9 A** a 230 V, pero al arrancar puede tener picos por encima de ese valor. Por eso elegí un **magnetotérmico de 16 A curva C**, que soporta esos picos sin saltar sin motivo y deja un margen de seguridad suficiente.
+Para elegir la protección del termo revisé su ficha técnica. Un termo de 2 kW consume unos **9 A** a 230 V, así que elegí un **magnetotérmico de 16 A curva C**, que deja un margen de seguridad suficiente. Esa corriente es demasiado para el relé eWeLink Basic, y por eso el termo no se conecta directamente al relé, sino a través del contactor Schneider.
 
 ### Tendido del cable de 6 mm² desde el cuadro principal
 
