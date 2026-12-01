@@ -179,6 +179,5 @@ Para elegir la protección del termo revisé su ficha técnica. Un termo de 2 kW
 
 ## Mejoras futuras
 
-- **Integración completa con Home Assistant**: ver el consumo del sótano en el panel de energía de Home Assistant, junto con el del resto de la casa y en tiempo real.
-- **Medición del consumo de toda la casa**: instalar un medidor de energía en el cuadro principal para ver el consumo total y compararlo con lo que producen las placas solares.
-- **Más relés inteligentes**: el subcuadro tiene hueco de sobra en el carril DIN, así que se pueden añadir relés para controlar también el resto de equipos sin cambiar la caja.
+- **Terminar la integración con Home Assistant**: ya está prácticamente completa. El objetivo es ver el consumo del sótano en el panel de energía de Home Assistant, junto con el del resto de la casa y en tiempo real.
+- **Medición del consumo de toda la casa**: ya funciona en parte. La idea es medir el consumo total desde el cuadro principal y compararlo con lo que producen las placas solares.
