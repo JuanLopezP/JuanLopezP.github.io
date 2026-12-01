@@ -23,14 +23,20 @@ Diseñar y montar una instalación eléctrica segura, ampliable y preparada para
 ## Alcance
 
 - **Iluminación**: tres sectores independientes, cada uno con tres tubos LED de 1,5 m, y dos tubos más en la entrada que se encienden solos con sensores de presencia (PIR).
-- **Enchufes**: tomas de uso general repartidas por las zonas de trabajo y tomas de mayor potencia para el termo eléctrico (2 kW) y la caldera.
-- **Cuadro de fuerza**: un subcuadro propio, alimentado con cable de 6 mm² desde el cuadro general, con una protección independiente para cada equipo.
+- **Enchufes**: tomas de uso general repartidas por las zonas de trabajo.
+- **Cuadro de fuerza**: un subcuadro propio, alimentado con cable de 6 mm² desde el cuadro general, con una protección independiente para cada equipo de mayor consumo: lavadora, calefacción, termo eléctrico (2 kW) y descalcificador.
 - **Domótica**: un relé eWeLink Basic enciende el termo a través de un contactor Schneider, un Shelly 1PM Gen 4 controla la calefacción y mide su consumo, y un segundo Shelly del mismo modelo, en otra caja, controla la bomba de achique.
-- **Bomba de achique**: línea dedicada con su propia protección y una toma estanca IP44.
+- **Bomba de achique**: toma estanca IP44 conectada al circuito de enchufes del garaje.
 
 ## Arquitectura del sistema
 
-Todo parte del cuadro principal de la vivienda. Desde allí baja al sótano una línea de **6 mm²** protegida por un magnetotérmico de **20 A** y un diferencial de **30 mA** propios. Así, si hay un fallo en el sótano, solo se desconecta el sótano y el resto de la casa sigue con luz.
+Todo parte del cuadro principal de la vivienda, donde el garaje tiene tres magnetotérmicos propios:
+
+- **Iluminación garaje**: alimenta todas las luces del sótano.
+- **Enchufes garaje**: alimenta los enchufes de uso general y la bomba de achique.
+- **Fuerza garaje**: alimenta el subcuadro de fuerza, donde están la lavadora, la calefacción, el termo y el descalcificador.
+
+La línea de fuerza baja al sótano con cable de **6 mm²**, protegida por un magnetotérmico de **20 A** y un diferencial de **30 mA** propios. Así, si hay un fallo en alguno de esos equipos, solo se desconecta el subcuadro y el resto de la casa sigue con luz.
 
 ### Distribución de iluminación
 
@@ -51,7 +57,7 @@ Los tres interruptores de los sectores están juntos en la escalera. Además, la
 | Contactor Schneider | — | Enciende y apaga el termo según la orden del relé eWeLink |
 | Magnetotérmico | 10 A | Calefacción (controlada por el Shelly) |
 | Magnetotérmico | 10 A | Descalcificador |
-| Magnetotérmico | 10 A | Usos varios y bomba de achique |
+| Magnetotérmico | 10 A | Lavadora |
 
 ## Implementación
 
@@ -147,8 +153,8 @@ Todo el cableado de iluminación va por canaleta corrugada con cable de **1,5 mm
     <img src="/assets/images/sotano/InterruptorEnchufeYbomba.JPG" alt="Enchufe, interruptor y conexión de la bomba">
   </div>
   <div class="project-img-text__text">
-    <p>Los enchufes de uso general están junto a los interruptores de la luz, para tener siempre una toma a mano cerca de donde se trabaja. Todos los circuitos de enchufes llevan cable de <strong>2,5 mm²</strong>.</p>
-    <p>La <strong>bomba de achique</strong> tiene su propia línea, protegida por un magnetotérmico de 10 A y terminada en una toma estanca <strong>IP44</strong> donde se enchufa la bomba. La línea queda preparada para añadir más adelante un sensor de nivel (boya) que la ponga en marcha sola si el sótano se inunda.</p>
+    <p>Los enchufes de uso general están repartidos por las zonas de trabajo, para tener siempre una toma a mano cerca de donde se trabaja. Todos los circuitos de enchufes llevan cable de <strong>2,5 mm²</strong>.</p>
+    <p>La <strong>bomba de achique</strong> se alimenta desde el circuito de enchufes del garaje, no desde el subcuadro de fuerza. Se enchufa en una toma estanca <strong>IP44</strong>, y la instalación queda preparada para añadir más adelante un sensor de nivel (boya) que la ponga en marcha sola si el sótano se inunda.</p>
   </div>
 </div>
 
@@ -157,7 +163,7 @@ Todo el cableado de iluminación va por canaleta corrugada con cable de **1,5 mm
     <img src="/assets/images/sotano/BombaGaraje.JPG" alt="Bomba de achique en su posición definitiva">
   </div>
   <div class="project-img-text__text">
-    <p>La bomba de achique es sumergible y está en el punto más bajo del sótano. Su línea tiene un interruptor de corte a mano, de forma que para revisarla o trabajar cerca de ella no hace falta ir hasta el cuadro principal.</p>
+    <p>La bomba de achique es sumergible y está en el punto más bajo del sótano. Tiene un interruptor de corte a mano, de forma que para revisarla o trabajar cerca de ella no hace falta ir hasta el cuadro principal.</p>
   </div>
 </div>
 
