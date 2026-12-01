@@ -12,45 +12,52 @@ header:
   overlay_color: "#0d1117"
 ---
 
-Instalación eléctrica completa de un garaje en vivienda unifamiliar: desde el diseño del cuadro de distribución hasta la integración con domótica mediante un relé inteligente Shelly con soporte Matter y Zigbee.
+Instalación eléctrica completa del sótano-garaje de una vivienda unifamiliar, desde el diseño del cuadro de distribución hasta la domótica: el termo, la calefacción y la bomba de achique se controlan con relés inteligentes.
 
 ---
 
 ## Objetivo
 
-Diseñar e implementar una instalación eléctrica segura, escalable y preparada para la integración domótica en el sótano-garaje de una vivienda unifamiliar. El objetivo no era solo resolver las necesidades inmediatas —iluminación, enchufes y cargas de fuerza— sino sentar las bases para una gestión inteligente de la energía, con capacidad de monitorización y automatización sin tener que rehacerlo todo más adelante.
+Diseñar y montar una instalación eléctrica segura, ampliable y preparada para la domótica. Además de cubrir las necesidades del día a día (iluminación, enchufes y equipos de mayor consumo), quería dejar la base lista para medir y automatizar el consumo de energía sin tener que rehacer nada más adelante.
 
 ## Alcance
 
-- **Iluminación**: 3 sectores independientes + 2 zonas con detección automática de presencia mediante sensores PIR.
-- **Tomas de corriente**: enchufes distribuidos en zonas de trabajo + enchufes de fuerza para termo eléctrico (2 kW) y caldera.
-- **Cuadro de fuerza**: subcuadro dedicado con protecciones independientes para cada carga, alimentado con cable de 6 mm² desde el cuadro general.
-- **Domótica**: relé inteligente Shelly 1PM Gen 4 con soporte Matter/Zigbee para control y monitorización del termo.
-- **Preparación para bomba de achique**: línea dedicada con toma estanca IP44 y protección propia.
+- **Iluminación**: tres sectores independientes, cada uno con tres tubos LED de 1,5 m, y dos tubos más en la entrada que se encienden solos con sensores de presencia (PIR).
+- **Enchufes**: tomas de uso general repartidas por las zonas de trabajo.
+- **Cuadro de fuerza**: un subcuadro propio, alimentado con cable de 6 mm² desde el cuadro general, con una protección independiente para cada equipo de mayor consumo: lavadora, calefacción, termo eléctrico (2 kW) y descalcificador.
+- **Domótica**: un relé eWeLink Basic enciende el termo a través de un contactor Schneider, un Shelly 1PM Gen 4 controla la calefacción y mide su consumo, y un segundo Shelly del mismo modelo, en otra caja, da corriente a la bomba de achique solo cuando se prevé lluvia.
+- **Bomba de achique**: toma estanca IP44 conectada al circuito de enchufes del garaje.
 
 ## Arquitectura del sistema
 
-La instalación parte del cuadro principal de la vivienda, desde el que desciende una línea de **6 mm²** protegida por un magnetotérmico de **20 A** y un diferencial de **30 mA**. Este diferencial aísla eléctricamente el garaje del resto de la vivienda, de modo que cualquier fallo en el sótano no afecta al suministro de las demás plantas.
+Todo parte del cuadro principal de la vivienda, donde el garaje tiene tres magnetotérmicos propios:
+
+- **Iluminación garaje**: alimenta todas las luces del sótano.
+- **Enchufes garaje**: alimenta los enchufes de uso general y la bomba de achique.
+- **Fuerza garaje**: alimenta el subcuadro de fuerza, donde están la lavadora, la calefacción, el termo y el descalcificador.
+
+La línea de fuerza baja al sótano con cable de **6 mm²**, protegida por un magnetotérmico de **20 A** y un diferencial de **30 mA** propios. Así, si hay un fallo en alguno de esos equipos, solo se desconecta el subcuadro y el resto de la casa sigue con luz.
 
 ### Distribución de iluminación
 
-| Sector | Zona | Tipo de control |
+| Sector | Zona | Cómo se enciende |
 |--------|------|----------------|
-| 1 — Zona principal | Área central del garaje | Conmutado (dos puntos de encendido) |
-| 2 — Zona de trabajo | Banco de herramientas | Interruptor único + 2 focos orientables |
-| 3 — Acceso y pasillo | Escalera y puerta de entrada | Sensor de presencia PIR |
+| 1 — Escalera | Zona junto a la escalera | Conmutada: desde arriba y desde abajo de la escalera |
+| 2 — Centro | Zona central del garaje | Interruptor en la escalera |
+| 3 — Fondo | Fondo del garaje | Conmutada: desde la escalera y desde el fondo |
+| Entrada | Escalera y portada, por dentro y por fuera | Automática, con dos sensores PIR |
 
-Adicionalmente, se instaló un segundo sensor PIR junto a la puerta interior que comunica con la vivienda, para que la iluminación se active automáticamente al bajar.
+Los interruptores de los tres sectores están juntos al pie de la escalera, y el primer sector también se puede encender desde arriba. Además, la entrada tiene dos tubos LED extra con un sensor PIR por dentro y otro por fuera, de modo que la luz se enciende sola tanto si bajas por la escalera como si entras por la portada.
 
 ### Cuadro de fuerza
 
-| Protección | Calibre | Carga protegida |
+| Protección | Calibre | Qué protege |
 |------------|---------|----------------|
 | Magnetotérmico curva C | 16 A | Termo eléctrico |
-| Contactor auxiliar | — | Corte de carga del termo vía Shelly |
-| Magnetotérmico | 10 A | Sistema de calefacción |
+| Contactor Schneider | — | Enciende y apaga el termo según la orden del relé eWeLink |
+| Magnetotérmico | 10 A | Calefacción (controlada por el Shelly) |
 | Magnetotérmico | 10 A | Descalcificador |
-| Magnetotérmico | 10 A | Usos varios / bomba de achique |
+| Magnetotérmico | 10 A | Lavadora |
 
 ## Implementación
 
@@ -61,8 +68,8 @@ Adicionalmente, se instaló un segundo sensor PIR junto a la puerta interior que
     <img src="/assets/images/sotano/CuadroVacio.JPG" alt="Caja del cuadro vacía antes de instalar">
   </div>
   <div class="project-img-text__text">
-    <p>El punto de partida fue una caja de 7 elementos, elegida con margen deliberado respecto a las necesidades inmediatas. La razón: desde el diseño inicial se contempló la posibilidad de incorporar relés inteligentes sin reemplazar la caja. Esta previsión resultó clave al añadir el Shelly 1PM.</p>
-    <p>Los cables de 6 mm² llegaron directamente desde el cuadro principal. Antes de montar ningún componente, se planificó el recorrido interior para evitar cruces y facilitar intervenciones futuras.</p>
+    <p>Empecé con una caja de 7 módulos, a propósito más grande de lo que hacía falta en ese momento. Desde el principio tenía pensado añadir relés inteligentes y quería poder hacerlo sin cambiar la caja. Esa previsión fue clave cuando llegó el momento de montar los relés y el contactor.</p>
+    <p>Los cables de 6 mm² llegan directamente desde el cuadro principal. Antes de colocar ningún componente, planifiqué por dónde iría cada cable dentro de la caja para evitar cruces y que fuera fácil trabajar en ella más adelante.</p>
   </div>
 </div>
 
@@ -71,8 +78,8 @@ Adicionalmente, se instaló un segundo sensor PIR junto a la puerta interior que
     <img src="/assets/images/sotano/CuadroSuperiorEnProceso.JPG" alt="Parte superior del cuadro durante el montaje">
   </div>
   <div class="project-img-text__text">
-    <p>Para el cableado interior se utilizaron <strong>punteras ferrules crimpadas</strong>, una técnica habitual en instalaciones industriales que garantiza un contacto limpio y duradero en los bornes de los magnetotérmicos. Ya las había usado en el cableado de robots del equipo de robótica, así que el proceso fue cómodo.</p>
-    <p>Los puentes superiores se montaron primero para distribuir la tensión de la línea de 6 mm² de forma equitativa entre todos los dispositivos del cuadro.</p>
+    <p>Para el cableado interior usé <strong>punteras crimpadas</strong> (ferrules) en las puntas de los cables. Es una técnica habitual en cuadros industriales: el cable queda bien sujeto en el borne y el contacto es limpio y duradero. Ya las había usado al cablear los robots del equipo de robótica, así que el proceso me resultó cómodo.</p>
+    <p>Primero monté los puentes de la parte superior, que reparten la alimentación de la línea de 6 mm² entre todos los aparatos del cuadro.</p>
   </div>
 </div>
 
@@ -81,7 +88,7 @@ Adicionalmente, se instaló un segundo sensor PIR junto a la puerta interior que
     <img src="/assets/images/sotano/Crimpado.JPG" alt="Detalle del crimpado de punteras">
   </div>
   <div class="project-img-text__text">
-    <p>Detalle del crimpado de punteras en los cables de salida. Cada conductor queda perfectamente terminado e identificado, lo que facilita cualquier intervención posterior. Una instalación ordenada desde el principio se amplía o repara sin sorpresas.</p>
+    <p>Detalle de las punteras en los cables de salida. Cada cable queda bien rematado e identificado, lo que facilita cualquier reparación o ampliación. Una instalación ordenada desde el principio evita sorpresas después.</p>
   </div>
 </div>
 
@@ -90,7 +97,7 @@ Adicionalmente, se instaló un segundo sensor PIR junto a la puerta interior que
     <img src="/assets/images/sotano/CuadroSuperiorTerminado.JPG" alt="Parte superior del cuadro terminada">
   </div>
   <div class="project-img-text__text">
-    <p>Con la parte superior terminada, cada magnetotérmico queda conectado a su carga correspondiente. Se puede ver el <strong>contactor</strong> en uno de los laterales: su función es interponer un elemento de corte robusto entre el relé inteligente y la carga del termo, prolongando la vida del Shelly aunque esté dimensionado para aguantar la corriente directamente.</p>
+    <p>Con la parte superior terminada, cada magnetotérmico queda conectado a su circuito. En un lateral se ve el <strong>contactor Schneider</strong>: el relé eWeLink Basic no enciende el termo directamente, sino que da la orden al contactor y es este el que soporta la corriente del termo. Así el relé trabaja descargado y dura mucho más.</p>
   </div>
 </div>
 
@@ -101,39 +108,41 @@ Adicionalmente, se instaló un segundo sensor PIR junto a la puerta interior que
 
 ---
 
-### Integración domótica: Shelly 1PM Gen 4
+### Integración domótica: relés Shelly y eWeLink
 
 <div class="notice--info">
-<strong>¿Por qué el Shelly 1PM Gen 4?</strong> Es uno de los pocos relés de su rango que soporta de forma nativa <strong>Zigbee, Matter y Wi-Fi</strong> simultáneamente, lo que lo hace compatible con prácticamente cualquier ecosistema domótico sin depender de un hub específico.
+<strong>¿Por qué el Shelly 1PM Gen 4?</strong> Es uno de los pocos relés de su gama compatible de serie con <strong>Zigbee, Matter y Wi-Fi</strong>. Eso le permite funcionar con prácticamente cualquier sistema domótico sin depender de un hub concreto.
 </div>
 
-El **Shelly 1PM Gen 4** es un relé inteligente con monitorización de potencia en tiempo real. En esta instalación controla el encendido del **termo eléctrico** a través del contactor, con las siguientes capacidades activas:
+En la instalación hay dos relés **Shelly 1PM Gen 4**, que además de encender y apagar miden el consumo en tiempo real. El del cuadro de fuerza controla la **calefacción** y el otro, montado en una caja aparte, controla la **bomba de achique**. El **termo** tiene su propio relé, un **eWeLink Basic**, que actúa sobre el contactor Schneider.
 
-**Monitorización en tiempo real:**
-- Potencia instantánea, tensión y corriente.
-- Detección del estado del termo: calentamiento activo frente a mantenimiento.
-- Historial de consumo exportable para análisis energético.
+Estas son sus funciones:
 
-**Automatizaciones implementadas:**
-1. **Programación horaria**: activación en las horas de menor coste eléctrico (tarifa con discriminación horaria).
-2. **Integración con Home Assistant**: control desde el panel de energía unificado de la vivienda via Matter.
-3. **Base para futuras optimizaciones**: cruce de datos de consumo con previsiones meteorológicas o con la API de precios de Red Eléctrica para determinar el momento óptimo de calentamiento.
+**Medición en tiempo real:**
+- Potencia, tensión y corriente en cada momento.
+- Estado de la calefacción y de la bomba: si están funcionando o en reposo.
+- Historial de consumo que se puede exportar para analizarlo.
 
-El dispositivo opera en **modo local** sin dependencia de servidores en la nube, lo que garantiza el funcionamiento aunque la conexión a internet falle.
+**Automatizaciones:**
+1. **Horario del termo**: el relé eWeLink enciende el termo en las horas en las que es más probable que haya excedente de las placas solares. Por ejemplo, el fin de semana se enciende después de comer, porque por la mañana ya se gasta esa energía en lavadoras y otros aparatos. Con una hora y media al día el agua se mantiene caliente de un día para otro.
+2. **Home Assistant**: los Shelly de la calefacción y la bomba se conectan directamente a la Wi-Fi, sin pasar por Matter, y se controlan en local desde el servidor de Home Assistant de casa.
+3. **Próximos pasos**: la idea es cruzar los datos de consumo con el excedente real de las placas solares y con la previsión meteorológica, para encender cada equipo justo cuando sobra energía solar.
+
+Los Shelly funcionan **en local**, sin depender de servidores en la nube, así que siguen funcionando aunque se caiga internet.
 
 ---
 
 ### Iluminación
 
-La iluminación se divide en tres sectores independientes, diseñados para cubrir las distintas zonas sin necesidad de iluminar todo el espacio a la vez.
+La iluminación está dividida en tres sectores independientes (escalera, centro y fondo), para poder encender solo la zona que se está usando en lugar de todo el sótano. Cada sector tiene **tres tubos LED de 1,5 m**.
 
-**Sector 1 — Zona principal (conmutado):** La zona de mayor superficie se cablea con un circuito conmutado, permitiendo el control desde dos puntos del garaje. Se instalaron luminarias LED de superficie de 20 W para obtener una iluminación uniforme sin puntos ciegos. El cableado de retorno entre conmutadores usa conductor de 1,5 mm².
+**Encendido desde la escalera:** los interruptores de los tres sectores están juntos al pie de la escalera, así que se puede encender cualquier zona sin cruzar el garaje a oscuras. El primer sector, el de la escalera, es conmutado: se enciende desde arriba antes de bajar, para no bajar a oscuras, y se apaga desde abajo.
 
-**Sector 2 — Zona de trabajo:** Interruptor único con dos focos LED orientables de 30 W. La orientabilidad permite dirigir la luz hacia la zona de trabajo activa en cada momento, ya sea el banco de herramientas o una tarea en el suelo.
+**Sector del fondo (conmutado):** además del interruptor de la escalera, tiene un conmutador al fondo del garaje. Así se puede encender y apagar desde los dos extremos, sin tener que volver a la escalera para apagar la luz. Los cables que unen los dos conmutadores son de 1,5 mm².
 
-**Sector 3 + automatización por presencia:** Las zonas del pasillo de acceso y la entrada desde la vivienda se controlan mediante **sensores PIR con temporización regulable**. La luz se activa al detectar movimiento y se apaga automáticamente tras el tiempo configurado (entre 1 y 10 minutos), eliminando olvidos y reduciendo el consumo.
+**Entrada, con encendido automático:** la entrada tiene dos tubos LED más, controlados por **dos sensores de presencia PIR**, uno por dentro y otro por fuera. Si bajas por la escalera o entras por la portada, la luz se enciende sola sin tener que pulsar nada, y se apaga cuando deja de detectar movimiento.
 
-Todo el cableado de iluminación discurre por canaleta corrugada con conductores de **1,5 mm²**.
+Todo el cableado de iluminación va por tubo, con cable de **1,5 mm²**.
 
 ---
 
@@ -144,8 +153,8 @@ Todo el cableado de iluminación discurre por canaleta corrugada con conductores
     <img src="/assets/images/sotano/InterruptorEnchufeYbomba.JPG" alt="Enchufe, interruptor y conexión de la bomba">
   </div>
   <div class="project-img-text__text">
-    <p>Los enchufes de uso general se instalaron próximos a cada punto de control de iluminación, para tener siempre una toma accesible cerca de donde se trabaja. Todos los circuitos de enchufes usan conductor de <strong>2,5 mm²</strong>.</p>
-    <p>Para la <strong>bomba de achique</strong> se instaló una línea dedicada protegida con un magnetotérmico de 10 A, terminada en una toma estanca <strong>IP44</strong> para conexión directa de la bomba. La línea queda preparada también para un sensor de nivel flotador que active la bomba automáticamente ante una inundación.</p>
+    <p>Los enchufes de uso general están repartidos por las zonas de trabajo, para tener siempre una toma a mano cerca de donde se trabaja. Todos los circuitos de enchufes llevan cable de <strong>2,5 mm²</strong>.</p>
+    <p>La <strong>bomba de achique</strong> se alimenta desde el circuito de enchufes del garaje, no desde el subcuadro de fuerza. Se enchufa en una toma estanca <strong>IP44</strong>. Es la típica bomba con boya: arranca sola cuando sube el nivel del agua y se para cuando baja. El Shelly no la enciende directamente, sino que solo le da corriente cuando es probable que llueva, para que no esté conectada todo el año. Lo explico en detalle en el proyecto de la <a href="/bomba-achique/">bomba de achique inteligente</a>.</p>
   </div>
 </div>
 
@@ -154,7 +163,7 @@ Todo el cableado de iluminación discurre por canaleta corrugada con conductores
     <img src="/assets/images/sotano/BombaGaraje.JPG" alt="Bomba de achique en su posición definitiva">
   </div>
   <div class="project-img-text__text">
-    <p>La bomba de achique sumergida se ubica en el punto más bajo del sótano. La línea incluye un interruptor de corte manual accesible sin necesidad de ir al cuadro principal, lo que facilita el mantenimiento y los trabajos cerca de la bomba.</p>
+    <p>La bomba de achique es sumergible y está en el punto más bajo del sótano. Tiene un interruptor de corte a mano, de forma que para revisarla o trabajar cerca de ella no hace falta ir hasta el cuadro principal.</p>
   </div>
 </div>
 
@@ -162,27 +171,13 @@ Todo el cableado de iluminación discurre por canaleta corrugada con conductores
 
 ## Problemas encontrados
 
-### Espacio en el cuadro
-
-La caja de 7 módulos quedó muy ajustada al añadir el contactor, que ocupa el equivalente a dos módulos DIN. Para resolverlo se reasignaron posiciones dentro del cuadro y se sustituyeron algunos puentes de cable por puenteadoras de carril para ganar espacio. La solución fue efectiva, pero refuerza una lección importante: **dimensionar siempre el cuadro con al menos un 30 % de espacio libre** para futuras ampliaciones.
-
-### Neutro para el relé inteligente
-
-El Shelly 1PM Gen 4 requiere **línea de neutro** para su alimentación interna, algo que no siempre está disponible en los puntos de control domésticos. Al tratarse de una instalación nueva el neutro sí llegaba al cuadro, pero fue necesario planificar su distribución para que el Shelly quedara correctamente alimentado sin comprometer la sección de los conductores adyacentes.
-
 ### Elección de la protección del termo
 
-Determinar el calibre correcto para el termo requirió revisar la ficha técnica del equipo. Un termo de 2 kW consume en torno a **9 A** a 230 V, pero los transitorios de arranque pueden superarlo. Se optó por un **magnetotérmico de 16 A curva C**, que tolera esos picos sin disparar innecesariamente, con un margen de seguridad adecuado.
-
-### Tendido del cable de 6 mm² desde el cuadro principal
-
-El recorrido desde el cuadro principal hasta el sótano obligó a abrir rozas en varios tramos y coordinar el paso por canalizaciones existentes sin interferir con otras líneas. El tramo más complicado fue la escalera, donde el espacio disponible era reducido y fue necesario usar tubo corrugado flexible para adaptarse al recorrido.
+Para elegir la protección del termo revisé su ficha técnica. Un termo de 2 kW consume unos **9 A** a 230 V, así que elegí un **magnetotérmico de 16 A curva C**, que deja un margen de seguridad suficiente. Esa corriente es demasiado para el relé eWeLink Basic, y por eso el termo no se conecta directamente al relé, sino a través del contactor Schneider.
 
 ---
 
 ## Mejoras futuras
 
-- **Integración completa con Home Assistant**: añadir el Shelly al panel de energía de HA para visualizar el consumo del sótano junto con el resto de la vivienda en tiempo real.
-- **Automatización de la bomba de achique**: instalar un sensor de nivel flotador conectado a un segundo Shelly para activar la bomba automáticamente y enviar una notificación push ante una inundación.
-- **Monitorización energética global**: añadir un contador de energía en el cuadro principal para tener visibilidad del consumo total de la vivienda y, en el futuro, cruzarlo con la generación de una instalación fotovoltaica.
-- **Ampliación del cuadro de fuerza**: sustituir la caja actual por una de 12–16 módulos para albergar relés inteligentes en las demás cargas y, si procede, un carril de baja tensión (24 V DC) para sensores.
+- **Terminar la integración con Home Assistant**: ya está prácticamente completa. El objetivo es ver el consumo del sótano en el panel de energía de Home Assistant, junto con el del resto de la casa y en tiempo real.
+- **Medición del consumo de toda la casa**: ya funciona en parte. La idea es medir el consumo total desde el cuadro principal y compararlo con lo que producen las placas solares.
