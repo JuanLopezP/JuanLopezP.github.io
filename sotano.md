@@ -171,10 +171,6 @@ Todo el cableado de iluminación va por tubo, con cable de **1,5 mm²**.
 
 ## Problemas encontrados
 
-### Espacio en el cuadro
-
-Al añadir el contactor, que ocupa lo mismo que dos módulos, la caja de 7 módulos se quedó muy justa. Lo resolví recolocando los aparatos y cambiando algunos puentes de cable por peines de conexión, que ocupan menos. Funcionó, pero me dejó una lección clara: **hay que dimensionar el cuadro dejando al menos un 30 % de hueco libre** para futuras ampliaciones.
-
 ### Neutro para el relé inteligente
 
 El Shelly 1PM Gen 4 necesita **neutro** para alimentarse, y en muchas instalaciones domésticas no llega a los puntos donde se colocan los interruptores. Como esta instalación era nueva, el neutro sí llegaba al cuadro, pero tuve que planificar cómo llevarlo hasta el Shelly sin afectar al resto del cableado.
@@ -193,4 +189,4 @@ Para llevar el cable desde el cuadro principal hasta el sótano hubo que abrir r
 
 - **Integración completa con Home Assistant**: ver el consumo del sótano en el panel de energía de Home Assistant, junto con el del resto de la casa y en tiempo real.
 - **Medición del consumo de toda la casa**: instalar un medidor de energía en el cuadro principal para ver el consumo total y compararlo con lo que producen las placas solares.
-- **Ampliación del cuadro de fuerza**: cambiar la caja actual por una de 12 a 16 módulos para añadir relés inteligentes al resto de equipos y, si hace falta, una línea de 24 V en continua para sensores.
+- **Más relés inteligentes**: el subcuadro tiene hueco de sobra en el carril DIN, así que se pueden añadir relés para controlar también el resto de equipos sin cambiar la caja.
