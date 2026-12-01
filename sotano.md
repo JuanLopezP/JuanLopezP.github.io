@@ -22,7 +22,7 @@ Diseñar y montar una instalación eléctrica segura, ampliable y preparada para
 
 ## Alcance
 
-- **Iluminación**: tres circuitos independientes. El de acceso se enciende solo gracias a dos sensores de presencia (PIR).
+- **Iluminación**: tres sectores independientes, cada uno con tres tubos LED de 1,5 m, y dos tubos más en la entrada que se encienden solos con sensores de presencia (PIR).
 - **Enchufes**: tomas de uso general repartidas por las zonas de trabajo y tomas de mayor potencia para el termo eléctrico (2 kW) y la caldera.
 - **Cuadro de fuerza**: un subcuadro propio, alimentado con cable de 6 mm² desde el cuadro general, con una protección independiente para cada equipo.
 - **Domótica**: un relé eWeLink Basic enciende el termo a través de un contactor Schneider, un Shelly 1PM Gen 4 controla la calefacción y mide su consumo, y un segundo Shelly del mismo modelo, en otra caja, controla la bomba de achique.
@@ -36,11 +36,12 @@ Todo parte del cuadro principal de la vivienda. Desde allí baja al sótano una 
 
 | Sector | Zona | Cómo se enciende |
 |--------|------|----------------|
-| 1 — Zona principal | Área central del garaje | Conmutada: se enciende y apaga desde dos puntos |
-| 2 — Zona de trabajo | Banco de herramientas | Un interruptor para 2 focos orientables |
-| 3 — Acceso y pasillo | Escalera y puerta de entrada | Automática, con sensor de presencia PIR |
+| 1 — Escalera | Zona junto a la escalera | Interruptor en la escalera |
+| 2 — Centro | Zona central del garaje | Interruptor en la escalera |
+| 3 — Fondo | Fondo del garaje | Conmutada: desde la escalera y desde el fondo |
+| Entrada | Escalera y portada, por dentro y por fuera | Automática, con dos sensores PIR |
 
-En el sector 3 hay un segundo sensor PIR junto a la puerta que comunica con la vivienda, de modo que la luz se enciende sola en cuanto alguien baja.
+Los tres interruptores de los sectores están juntos en la escalera. Además, la entrada tiene dos tubos LED extra con un sensor PIR por dentro y otro por fuera, de modo que la luz se enciende sola tanto si bajas por la escalera como si entras por la portada.
 
 ### Cuadro de fuerza
 
@@ -127,13 +128,13 @@ Los Shelly funcionan **en local**, sin depender de servidores en la nube, así q
 
 ### Iluminación
 
-La iluminación está dividida en tres sectores independientes, para poder encender solo la zona que se está usando en lugar de todo el sótano.
+La iluminación está dividida en tres sectores independientes (escalera, centro y fondo), para poder encender solo la zona que se está usando en lugar de todo el sótano. Cada sector tiene **tres tubos LED de 1,5 m**.
 
-**Sector 1 — Zona principal (conmutada):** es la zona más grande, así que se puede encender y apagar desde dos puntos distintos del garaje. Tiene luminarias LED de superficie de 20 W que dan una luz uniforme, sin rincones oscuros. Los cables que unen los dos conmutadores son de 1,5 mm².
+**Encendido desde la escalera:** los interruptores de los tres sectores están juntos al pie de la escalera, así que al bajar se puede encender cualquier zona sin cruzar el garaje a oscuras.
 
-**Sector 2 — Zona de trabajo:** un interruptor enciende dos focos LED orientables de 30 W. Al ser orientables, la luz se puede dirigir a donde se esté trabajando, ya sea el banco de herramientas o el suelo.
+**Sector del fondo (conmutado):** además del interruptor de la escalera, tiene un conmutador al fondo del garaje. Así se puede encender y apagar desde los dos extremos, sin tener que volver a la escalera para apagar la luz. Los cables que unen los dos conmutadores son de 1,5 mm².
 
-**Sector 3 — Acceso, con encendido automático:** el pasillo de acceso y la entrada desde la vivienda tienen **sensores de presencia PIR con temporizador regulable**. La luz se enciende al detectar movimiento y se apaga sola pasado el tiempo configurado (entre 1 y 10 minutos), así nadie se deja la luz encendida y se ahorra energía.
+**Entrada, con encendido automático:** la entrada tiene dos tubos LED más, controlados por **dos sensores de presencia PIR**, uno por dentro y otro por fuera. Si bajas por la escalera o entras por la portada, la luz se enciende sola sin tener que pulsar nada, y se apaga cuando deja de detectar movimiento.
 
 Todo el cableado de iluminación va por canaleta corrugada con cable de **1,5 mm²**.
 
