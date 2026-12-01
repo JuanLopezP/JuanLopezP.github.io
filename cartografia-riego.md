@@ -18,7 +18,7 @@ Mapa privado en Google My Maps con la posición GPS de cada llave de riego y los
 
 ## Objetivo
 
-Cambiar el riego de los pozos solía acabar en vueltas por la viña buscando la llave perdida entre tantos hilos. La única referencia era la memoria: "era por aquí, al hilo veintitantos desde el principio de la viña". El problema es que ese "hilo veintitantos" podía ser uno de entre nueve posibles, así que la búsqueda se convertía en toda una aventura.
+Desde pequeño he acompañado a mi padre y a mis abuelos a cambiar el riego de los pozos y, muchas veces, acabábamos dando vueltas para encontrar la llave perdida entre tantos hilos. Mis abuelos siempre decían (y aún dicen): "era por aquí, al hilo veintitantos desde el principio de la viña". El problema es que ese "hilo veintitantos" podía ser uno de entre nueve posibles, así que la búsqueda se convertía en toda una aventura.
 
 El objetivo era dejar de depender de la memoria: marcar con GPS tanto los sectores como las llaves, e incluso si están abiertas o cerradas, para que cualquiera pueda manejar el riego con solo tener el mapa.
 
