@@ -11,7 +11,7 @@ toc_sticky: true
 Uso de un dron para supervisar el riego por goteo de viñedos en La Mancha. Las inspecciones nos permitieron comprobar rápidamente si los sectores funcionaban bien, localizar averías que podían pasar desapercibidas desde el suelo y detectar algunas enfermedades de la vid.
 
 <div class="notice--info">
-<strong>Datos principales:</strong> vuelos de inspección sobre viñedo en verano de 2023, con un DJI Mavic Air 2, en la zona de El Toboso (La Mancha).
+<strong>Datos principales:</strong> vuelos de inspección sobre viñedo iniciados en el verano de 2023 y repetidos cada temporada desde entonces, con un DJI Mavic Air 2, en la zona de El Toboso (La Mancha).
 </div>
 
 ## Contexto
@@ -31,7 +31,7 @@ Utilicé el dron para inspeccionar desde el aire varias parcelas de viñedo, sig
     <img src="/assets/images/dron/despegue-vinedo.jpg" alt="Dron DJI preparado para despegar junto a un viñedo" loading="lazy">
   </div>
   <div class="project-img-text__text">
-    <p>Los vuelos se realizaron durante el verano, en plena campaña de riego, directamente desde las propias parcelas.</p>
+    <p>Los primeros vuelos se realizaron en el verano de 2023, en plena campaña de riego, y desde entonces repito las inspecciones cada temporada directamente desde las propias parcelas.</p>
   </div>
 </div>
 
