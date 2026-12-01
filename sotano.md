@@ -171,10 +171,6 @@ Todo el cableado de iluminación va por tubo, con cable de **1,5 mm²**.
 
 ## Problemas encontrados
 
-### Neutro para el relé inteligente
-
-El Shelly 1PM Gen 4 necesita **neutro** para alimentarse, y en muchas instalaciones domésticas no llega a los puntos donde se colocan los interruptores. Como esta instalación era nueva, el neutro sí llegaba al cuadro, pero tuve que planificar cómo llevarlo hasta el Shelly sin afectar al resto del cableado.
-
 ### Elección de la protección del termo
 
 Para elegir la protección del termo revisé su ficha técnica. Un termo de 2 kW consume unos **9 A** a 230 V, así que elegí un **magnetotérmico de 16 A curva C**, que deja un margen de seguridad suficiente. Esa corriente es demasiado para el relé eWeLink Basic, y por eso el termo no se conecta directamente al relé, sino a través del contactor Schneider.
