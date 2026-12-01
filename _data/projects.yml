@@ -1,7 +1,7 @@
 - id: sotano
   icon: "fas fa-warehouse"
-  title: "Instalación eléctrica y domótica de un garaje"
-  excerpt: "Diseño eléctrico, distribución de cargas y automatización."
+  title: "Instalación eléctrica y domótica de un sótano-garaje"
+  excerpt: "Diseño del cuadro eléctrico, reparto de circuitos y control domótico del termo."
   url: "/sotano/"
   published: true
   featured: true
