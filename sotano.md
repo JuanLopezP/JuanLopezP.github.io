@@ -124,7 +124,7 @@ Estas son sus funciones:
 - Historial de consumo que se puede exportar para analizarlo.
 
 **Automatizaciones:**
-1. **Horario del termo**: con el relé eWeLink, el termo calienta en las horas en las que la luz es más barata (tarifa con discriminación horaria).
+1. **Horario del termo**: el relé eWeLink enciende el termo en las horas en las que es más probable que haya excedente de las placas solares. Por ejemplo, el fin de semana se enciende después de comer, porque por la mañana ya se gasta esa energía en lavadoras y otros aparatos. Con una hora y media al día el agua se mantiene caliente de un día para otro.
 2. **Home Assistant**: la calefacción y la bomba se controlan desde el panel de la casa a través de Matter.
 3. **Próximos pasos**: la idea es cruzar los datos de consumo con la previsión meteorológica o con los precios de la electricidad que publica Red Eléctrica para encender cada equipo en el momento más barato.
 
@@ -193,5 +193,5 @@ Para llevar el cable desde el cuadro principal hasta el sótano hubo que abrir r
 
 - **Integración completa con Home Assistant**: ver el consumo del sótano en el panel de energía de Home Assistant, junto con el del resto de la casa y en tiempo real.
 - **Bomba de achique automática**: añadir un sensor de nivel conectado al Shelly de la bomba para que arranque sola y me llegue un aviso al móvil si hay una inundación.
-- **Medición del consumo de toda la casa**: instalar un medidor de energía en el cuadro principal para ver el consumo total y, en el futuro, compararlo con lo que produzca una instalación de placas solares.
+- **Medición del consumo de toda la casa**: instalar un medidor de energía en el cuadro principal para ver el consumo total y compararlo con lo que producen las placas solares.
 - **Ampliación del cuadro de fuerza**: cambiar la caja actual por una de 12 a 16 módulos para añadir relés inteligentes al resto de equipos y, si hace falta, una línea de 24 V en continua para sensores.
