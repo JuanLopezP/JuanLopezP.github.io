@@ -46,10 +46,11 @@
 - id: inspeccion-riego
   icon: "fas fa-binoculars"
   title: "Inspección aérea de sistemas de riego"
-  excerpt: "Uso de drones para localizar fugas y evaluar el estado del riego en parcelas agrícolas."
+  excerpt: "Uso de un dron para localizar fugas, controlar el agua aplicada y detectar enfermedades en viñedos."
+  url: "/dron-riego/"
   published: true
   featured: true
-  ready: false
+  ready: true
 
 - id: jardin-solar
   icon: "fas fa-seedling"
