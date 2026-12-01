@@ -18,7 +18,7 @@ Mapa privado en Google My Maps con la posición GPS de cada llave de riego y los
 
 ## Objetivo
 
-Desde pequeño he acompañado a mi padre y a mis abuelos a cambiar el riego de los pozos y, muchas veces, acabábamos dando vueltas para encontrar la llave perdida entre tantos hilos. Mis abuelos siempre decían (y aún dicen): "era por aquí, al hilo veintitantos desde el principio de la viña". El problema es que ese "hilo veintitantos" podía ser uno de entre nueve posibles, así que la búsqueda se convertía en toda una aventura.
+Cambiar el riego de los pozos solía acabar en vueltas por la viña buscando la llave perdida entre tantos hilos. La única referencia era la memoria: "era por aquí, al hilo veintitantos desde el principio de la viña". El problema es que ese "hilo veintitantos" podía ser uno de entre nueve posibles, así que la búsqueda se convertía en toda una aventura.
 
 El objetivo era dejar de depender de la memoria: marcar con GPS tanto los sectores como las llaves, e incluso si están abiertas o cerradas, para que cualquiera pueda manejar el riego con solo tener el mapa.
 
@@ -83,12 +83,14 @@ Con la superficie de cada sector se puede estimar el número de plantas, los lit
 
 ## Resultados
 
-Durante el verano completé esta tarea en algunas de las tierras, y ahora nos permite llevar en familia un control mucho más claro de los recursos hídricos:
+Durante el verano completé esta tarea en algunas de las tierras, y ahora nos permite llevar un control mucho más claro de los recursos hídricos:
 
 - **Localizar las llaves en segundos**, con menos vueltas por la viña.
 - **Optimizar tiempos y recursos**, ajustando el riego al tamaño real de cada sector para conseguir la máxima producción con el agua justa y necesaria.
 - **Que cualquiera pueda manejar el riego** con solo tener el mapa, sin depender de quien recuerda dónde está cada llave.
 
-<div class="notice--info">
-Publiqué este proyecto en <a href="https://www.linkedin.com/posts/juanlopezpuebla_publicaci%C3%B3n-sobre-mymaps-los-veranos-ugcPost-7376737147875307520-_OQA/" target="_blank" rel="noopener noreferrer">LinkedIn</a>.
-</div>
+## Publicación original
+
+El proyecto se publicó originalmente en LinkedIn.
+
+<a href="https://www.linkedin.com/posts/juanlopezpuebla_publicaci%C3%B3n-sobre-mymaps-los-veranos-ugcPost-7376737147875307520-_OQA/" class="btn btn--primary" target="_blank" rel="noopener noreferrer">Ver publicación en LinkedIn</a>
