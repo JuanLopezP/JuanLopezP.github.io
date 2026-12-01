@@ -142,7 +142,7 @@ La iluminación está dividida en tres sectores independientes (escalera, centro
 
 **Entrada, con encendido automático:** la entrada tiene dos tubos LED más, controlados por **dos sensores de presencia PIR**, uno por dentro y otro por fuera. Si bajas por la escalera o entras por la portada, la luz se enciende sola sin tener que pulsar nada, y se apaga cuando deja de detectar movimiento.
 
-Todo el cableado de iluminación va por canaleta corrugada con cable de **1,5 mm²**.
+Todo el cableado de iluminación va por tubo, con cable de **1,5 mm²**.
 
 ---
 
