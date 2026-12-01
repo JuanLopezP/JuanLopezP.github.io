@@ -42,12 +42,12 @@ La línea de fuerza baja al sótano con cable de **6 mm²**, protegida por un ma
 
 | Sector | Zona | Cómo se enciende |
 |--------|------|----------------|
-| 1 — Escalera | Zona junto a la escalera | Interruptor en la escalera |
+| 1 — Escalera | Zona junto a la escalera | Conmutada: desde arriba y desde abajo de la escalera |
 | 2 — Centro | Zona central del garaje | Interruptor en la escalera |
 | 3 — Fondo | Fondo del garaje | Conmutada: desde la escalera y desde el fondo |
 | Entrada | Escalera y portada, por dentro y por fuera | Automática, con dos sensores PIR |
 
-Los tres interruptores de los sectores están juntos en la escalera. Además, la entrada tiene dos tubos LED extra con un sensor PIR por dentro y otro por fuera, de modo que la luz se enciende sola tanto si bajas por la escalera como si entras por la portada.
+Los interruptores de los tres sectores están juntos al pie de la escalera, y el primer sector también se puede encender desde arriba. Además, la entrada tiene dos tubos LED extra con un sensor PIR por dentro y otro por fuera, de modo que la luz se enciende sola tanto si bajas por la escalera como si entras por la portada.
 
 ### Cuadro de fuerza
 
@@ -136,7 +136,7 @@ Los Shelly funcionan **en local**, sin depender de servidores en la nube, así q
 
 La iluminación está dividida en tres sectores independientes (escalera, centro y fondo), para poder encender solo la zona que se está usando en lugar de todo el sótano. Cada sector tiene **tres tubos LED de 1,5 m**.
 
-**Encendido desde la escalera:** los interruptores de los tres sectores están juntos al pie de la escalera, así que al bajar se puede encender cualquier zona sin cruzar el garaje a oscuras.
+**Encendido desde la escalera:** los interruptores de los tres sectores están juntos al pie de la escalera, así que se puede encender cualquier zona sin cruzar el garaje a oscuras. El primer sector, el de la escalera, es conmutado: se enciende desde arriba antes de bajar, para no bajar a oscuras, y se apaga desde abajo.
 
 **Sector del fondo (conmutado):** además del interruptor de la escalera, tiene un conmutador al fondo del garaje. Así se puede encender y apagar desde los dos extremos, sin tener que volver a la escalera para apagar la luz. Los cables que unen los dos conmutadores son de 1,5 mm².
 
