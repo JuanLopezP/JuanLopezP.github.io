@@ -39,7 +39,7 @@ Los servicios se ejecutan en contenedores independientes. Cada uno mantiene su p
 | Gráficos | Integrados en el procesador |
 | Alimentación | Cargador original, batería interna y SAI |
 | Red actual | Wi-Fi con dirección IP fija |
-| Sistema operativo | Ubuntu Server 24.04.5 LTS |
+| Sistema operativo | Ubuntu Server (versión LTS) |
 
 La carga de trabajo actual es baja, por lo que el portátil trabaja con poco ruido y sin problemas apreciables de temperatura. Su batería interna añade un pequeño margen ante cortes, mientras que el SAI proporciona una protección adicional.
 
