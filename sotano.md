@@ -25,7 +25,7 @@ Diseñar y montar una instalación eléctrica segura, ampliable y preparada para
 - **Iluminación**: tres sectores independientes, cada uno con tres tubos LED de 1,5 m, y dos tubos más en la entrada que se encienden solos con sensores de presencia (PIR).
 - **Enchufes**: tomas de uso general repartidas por las zonas de trabajo.
 - **Cuadro de fuerza**: un subcuadro propio, alimentado con cable de 6 mm² desde el cuadro general, con una protección independiente para cada equipo de mayor consumo: lavadora, calefacción, termo eléctrico (2 kW) y descalcificador.
-- **Domótica**: un relé eWeLink Basic enciende el termo a través de un contactor Schneider, un Shelly 1PM Gen 4 controla la calefacción y mide su consumo, y un segundo Shelly del mismo modelo, en otra caja, controla la bomba de achique.
+- **Domótica**: un relé eWeLink Basic enciende el termo a través de un contactor Schneider, un Shelly 1PM Gen 4 controla la calefacción y mide su consumo, y un segundo Shelly del mismo modelo, en otra caja, da corriente a la bomba de achique solo cuando se prevé lluvia.
 - **Bomba de achique**: toma estanca IP44 conectada al circuito de enchufes del garaje.
 
 ## Arquitectura del sistema
@@ -154,7 +154,7 @@ Todo el cableado de iluminación va por tubo, con cable de **1,5 mm²**.
   </div>
   <div class="project-img-text__text">
     <p>Los enchufes de uso general están repartidos por las zonas de trabajo, para tener siempre una toma a mano cerca de donde se trabaja. Todos los circuitos de enchufes llevan cable de <strong>2,5 mm²</strong>.</p>
-    <p>La <strong>bomba de achique</strong> se alimenta desde el circuito de enchufes del garaje, no desde el subcuadro de fuerza. Se enchufa en una toma estanca <strong>IP44</strong>, y la instalación queda preparada para añadir más adelante un sensor de nivel (boya) que la ponga en marcha sola si el sótano se inunda.</p>
+    <p>La <strong>bomba de achique</strong> se alimenta desde el circuito de enchufes del garaje, no desde el subcuadro de fuerza. Se enchufa en una toma estanca <strong>IP44</strong>. Es la típica bomba con boya: arranca sola cuando sube el nivel del agua y se para cuando baja. El Shelly no la enciende directamente, sino que solo le da corriente cuando es probable que llueva, para que no esté conectada todo el año. Lo explico en detalle en el proyecto de la <a href="/bomba-achique/">bomba de achique inteligente</a>.</p>
   </div>
 </div>
 
@@ -192,6 +192,5 @@ Para llevar el cable desde el cuadro principal hasta el sótano hubo que abrir r
 ## Mejoras futuras
 
 - **Integración completa con Home Assistant**: ver el consumo del sótano en el panel de energía de Home Assistant, junto con el del resto de la casa y en tiempo real.
-- **Bomba de achique automática**: añadir un sensor de nivel conectado al Shelly de la bomba para que arranque sola y me llegue un aviso al móvil si hay una inundación.
 - **Medición del consumo de toda la casa**: instalar un medidor de energía en el cuadro principal para ver el consumo total y compararlo con lo que producen las placas solares.
 - **Ampliación del cuadro de fuerza**: cambiar la caja actual por una de 12 a 16 módulos para añadir relés inteligentes al resto de equipos y, si hace falta, una línea de 24 V en continua para sensores.
