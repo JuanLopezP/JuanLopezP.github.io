@@ -126,7 +126,7 @@ Estas son sus funciones:
 **Automatizaciones:**
 1. **Horario del termo**: el relé eWeLink enciende el termo en las horas en las que es más probable que haya excedente de las placas solares. Por ejemplo, el fin de semana se enciende después de comer, porque por la mañana ya se gasta esa energía en lavadoras y otros aparatos. Con una hora y media al día el agua se mantiene caliente de un día para otro.
 2. **Home Assistant**: los Shelly de la calefacción y la bomba se conectan directamente a la Wi-Fi, sin pasar por Matter, y se controlan en local desde el servidor de Home Assistant de casa.
-3. **Próximos pasos**: la idea es cruzar los datos de consumo con la previsión meteorológica o con los precios de la electricidad que publica Red Eléctrica para encender cada equipo en el momento más barato.
+3. **Próximos pasos**: la idea es cruzar los datos de consumo con el excedente real de las placas solares y con la previsión meteorológica, para encender cada equipo justo cuando sobra energía solar.
 
 Los Shelly funcionan **en local**, sin depender de servidores en la nube, así que siguen funcionando aunque se caiga internet.
 
