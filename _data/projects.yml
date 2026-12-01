@@ -34,18 +34,19 @@
   featured: true
   ready: true
 
+- id: cartografia-riego
+  icon: "fas fa-map-marked-alt"
+  title: "Cartografía de sectores de riego"
+  excerpt: "Localización GPS de las llaves y mapa de los sectores de riego de una viña con Google My Maps."
+  url: "/cartografia-riego/"
+  published: true
+  featured: true
+  ready: true
+
 - id: inspeccion-riego
   icon: "fas fa-binoculars"
   title: "Inspección aérea de sistemas de riego"
   excerpt: "Uso de drones para localizar fugas y evaluar el estado del riego en parcelas agrícolas."
-  published: true
-  featured: true
-  ready: false
-
-- id: cartografia-riego
-  icon: "fas fa-map-marked-alt"
-  title: "Cartografía de sectores de riego"
-  excerpt: "Ubicación y representación de parcelas y sectores de riego mediante Google My Maps."
   published: true
   featured: true
   ready: false
